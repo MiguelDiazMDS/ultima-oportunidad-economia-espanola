@@ -18,7 +18,12 @@ Pennsylvania, NBER y CEPR) impartió en IE University, Madrid, el 3 de diciembre
   Incluyen el PIB per cápita desde 1800, la convergencia con Europa y EE. UU., los salarios,
   la contabilidad del crecimiento, la población hasta 2126, las pensiones, el déficit y los
   tipos de interés.
-- **`scripts/`**: el extractor y el validador, reproducibles.
+- **`content/capitulos/`**: el relato en doce capítulos (portada y once capítulos), en Markdown.
+  Cómo editarlos: [`content/README.md`](content/README.md).
+- **`data/`**: además de las series, los cuadros del autor, el texto literal de sus
+  diapositivas, 105 citas de la charla y el coloquio con enlace al minuto del vídeo, y las
+  medidas que propone.
+- **`scripts/`**: extractores y verificadores, reproducibles.
 - **`docs/PLAN.md`**: la narrativa en capítulos (productividad, salarios, demografía,
   inmigración, pensiones, cuentas públicas, escenarios, energía e IA, economía política y
   medidas).
@@ -36,7 +41,7 @@ identidades contables de sus gráficos de barras. El detalle está en
 | Fase | Estado |
 |---|---|
 | F0. Extracción y validación de datos | ✅ hecha |
-| F1. Textos de los capítulos | pendiente |
+| F1. Textos de los capítulos | ✅ hecha |
 | F2. Sitio web | pendiente |
 | F3. Verificación automática | pendiente |
 | F4. Publicación en GitHub Pages | pendiente |

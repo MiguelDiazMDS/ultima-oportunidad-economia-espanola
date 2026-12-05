@@ -88,6 +88,17 @@ def main() -> int:
             fails += not ok
             print(f"  {'OK ' if ok else 'FALLA'}  {idn['serie']:30s} {fila}: {total:+.1f} vs {suma:+.1f}")
 
+    # Cuadro de pensiones (D9): las partidas suman el total, en euros y en % del PIB.
+    pen = json.loads((args.data / "tablas" / "d09_pensiones.json").read_text(encoding="utf-8"))
+    total = pen["gasto"]["total"]
+    for bloque in ("gasto", "financiacion"):
+        partes = [p["valor"] for p in pen[bloque]["partidas"]]
+        s_eur, s_pct = sum(p[0] for p in partes), sum(p[1] for p in partes)
+        ok = s_eur == total[0] and abs(s_pct - total[1]) <= 0.15
+        fails += not ok
+        print(f"  {'OK ' if ok else 'FALLA'}  d09_pensiones {bloque:12s}: {s_eur:,} M€ y {s_pct:.1f} % "
+              f"frente a {total[0]:,} M€ y {total[1]} %")
+
     # Contraste entre diapositivas: la media móvil de D3 debe salir de la serie de D2.
     print("\nContraste entre diapositivas (informativo)")
     d2, d3 = get("d02_pib_per_capita"), get("d03_crecimiento_pc_mm10")

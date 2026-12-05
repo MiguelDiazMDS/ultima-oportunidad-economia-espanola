@@ -106,19 +106,22 @@ justifica la relación. Solo se marcan las relaciones que el autor establece de 
 │   ├── PLAN.md                  Este documento
 │   └── METODOLOGIA.md           Cómo se extrajeron y validaron los datos
 ├── data/
-│   ├── series/*.csv             Una serie por gráfico (d02_pib_pc.csv, d06_contabilidad.csv…)
+│   ├── series/*.csv             Una serie por gráfico (d02_pib_per_capita.csv…)
 │   ├── tablas/*.json            D9 pensiones, D14 escenarios
-│   ├── medidas.json             Medidas de D16–D17, con capítulo y reto vinculados
-│   ├── citas.json               Citas: texto, interlocutor, minuto, capítulo
+│   ├── textos_diapositivas.json Viñetas literales de D13 y D15–D19
+│   ├── medidas.json             Medidas de D15–D17 y retos que el autor relaciona con ellas
+│   ├── citas.json               Citas: texto, interlocutor, segundo del vídeo, capítulo
 │   ├── controles.json           Cifras rotuladas por el autor, transcritas a mano
 │   ├── manifest.json            Por serie: diapositiva, unidades, calibración y notas
 │   └── validacion.json          Resultado de la última validación
 ├── scripts/
 │   ├── extract_series.py        PDF → CSV con PyMuPDF (reproducible)
+│   ├── extract_textos.py        PDF → texto literal de las diapositivas
 │   ├── validate.py              Compara las series con los rótulos del autor
-│   ├── requirements.txt
-│   └── check_cifras.mjs         Toda cifra del texto debe existir en data/
+│   ├── check_contenido.py       Toda cifra y cita de los capítulos debe salir de data/
+│   └── requirements.txt
 ├── content/
+│   ├── README.md                Guía de edición: directivas y enlaces a datos
 │   └── capitulos/NN-*.md        Texto de cada capítulo, editable en GitHub
 ├── site/                        Sitio web (ver §4)
 └── .github/workflows/
@@ -126,16 +129,18 @@ justifica la relación. Solo se marcan las relaciones que el autor establece de 
 ```
 
 Cada capítulo es un fichero Markdown con una cabecera fija, para poder corregirlo o ampliarlo
-sin tocar código:
+sin tocar código. Los gráficos, cuadros y citas se insertan con directivas
+(`::grafico{#…}`, `::cita{#…}`), y los números que salen de una serie se enlazan
+(`{{serie|fila|columna|decimales}}`). El detalle está en `content/README.md`.
 
 ```yaml
 ---
 capitulo: 3
 titulo: "Productividad: el pecado original"
 tesis: "Desde 1985 la productividad total de los factores no crece."
-graficos: [d06_contabilidad, d07_pib_poblacion]
-citas: [charla-1930, charla-2030]
-medidas: [productividad, permisos]
+graficos: [d06_contabilidad_crecimiento, d07_pib_poblacion]
+citas: [pecado-original, desde-1985]
+medidas: [productividad, mercado-de-trabajo]
 ---
 ```
 
@@ -176,7 +181,7 @@ medidas: [productividad, permisos]
 | D6 | Contabilidad del crecimiento, 6 periodos × 4 componentes | barras | todas rotuladas |
 | D7 | PIB, población y PIB per cápita, 6 periodos | barras | todas rotuladas |
 | D8 | Población 1995–2126: observada y sin saldo migratorio | 2–3 líneas | 39,6; 49,6; 38,5; 11,4; 8,0 |
-| D9 | Gasto en pensiones y su financiación, 2025 | tabla (pendiente, F1) | completa en el texto del PDF |
+| D9 | Gasto en pensiones y su financiación, 2025 | tabla (F1) | partidas = total, en euros y en % del PIB |
 | D10 | Gasto en pensiones, % del PIB | 4 barras | 9,0; 12,9; 15,3; 16,4 |
 | D11 | Déficit total y estructural, 1995–2025 | 2 líneas | 2,4; 3,2; límite del 3 % |
 | D12 | Bono a 10 años de España, Italia, Francia y Reino Unido, mensual, ene. 2007–nov. 2026 | 4 líneas, 239 meses | 6,8 (jul. 2012); 3,9; 4,3; 4,7; 5,2 |
@@ -189,9 +194,9 @@ medidas: [productividad, permisos]
 | Fase | Entregable | Criterio de terminado |
 |---|---|---|
 | **F0. Fuentes** ✅ | `scripts/extract_series.py`, 10 series en `data/series/*.csv`, `manifest.json` | `validate.py`: 84 de 84 comprobaciones correctas |
-| **F1. Contenido** | 12 ficheros en `content/capitulos/`, `citas.json` y `medidas.json` | Cada cifra tiene respaldo en `data/` o en un minuto del vídeo comprobado; revisión de fidelidad capítulo a capítulo |
+| **F1. Contenido** ✅ | 12 capítulos en `content/capitulos/`; `citas.json` (105 citas), `medidas.json` (13 medidas, 7 retos, 26 relaciones), cuadros D9 y D14, texto literal de D13 y D15–D19 | `check_contenido.py`: toda cita, gráfico y cifra tiene respaldo en `data/`; cada afirmación contrastada con la transcripción |
 | **F2. Sitio** | `site/` con los 12 capítulos, los gráficos y el mapa de retos y medidas | Se ve bien en móvil y escritorio y en ambos modos de color; sin errores en consola |
-| **F3. Verificación** | `check_cifras.mjs` en la integración continua | Ninguna cifra del texto sin respaldo en `data/`; enlaces al vídeo correctos |
+| **F3. Verificación** | `validate.py` y `check_contenido.py` en la integración continua | Las dos comprobaciones pasan en cada cambio |
 | **F4. Publicación** | GitHub Pages sobre el repositorio público | Sitio accesible en la URL pública |
 
 ---

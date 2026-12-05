@@ -65,13 +65,47 @@ extraídos por separado, son coherentes entre sí.
 Los valores se guardan con tres decimales (euros, sin decimales). Esa precisión es la que
 permite el PDF; los rótulos del autor usan uno o ninguno.
 
+## Textos, citas y medidas
+
+- **Texto de las diapositivas.** `scripts/extract_textos.py` extrae del PDF las viñetas literales
+  de las diapositivas 13 y 15–19 y deshace la codificación de acentos de pdfTeX
+  (`data/textos_diapositivas.json`).
+- **Cuadros.** Los de las diapositivas 9 (pensiones) y 14 (escenarios) están transcritos en
+  `data/tablas/`. `validate.py` comprueba que las partidas del cuadro de pensiones suman el
+  total, en euros y en % del PIB.
+- **Citas.** Las 105 citas de `data/citas.json` salen de los subtítulos automáticos del vídeo.
+  El segundo de cada cita se localizó con los tiempos palabra a palabra de los subtítulos. El
+  texto está depurado de muletillas y de errores de reconocimiento (Escrivá, CEOE, AIReF). Las
+  supresiones se marcan con «[…]» y las palabras añadidas, entre corchetes. Cada cita se
+  contrastó con la transcripción literal. La transcripción completa no se publica.
+- **Medidas.** `data/medidas.json` recoge el texto literal de las medidas (diapositivas 15–17).
+  Solo enlaza cada medida con los retos que el propio autor relaciona con ella; cada enlace
+  indica su fuente.
+
+## Fidelidad de los capítulos
+
+`scripts/check_contenido.py` revisa los capítulos de `content/capitulos/`:
+
+1. Cada cita, gráfico, cuadro, diapositiva y medida a la que remite el texto existe en `data/`.
+2. Los números que salen de una serie se escriben enlazados (`{{serie|fila|columna|decimales}}`)
+   y se calculan desde los datos.
+3. Cualquier otro número tiene que aparecer en algo que el autor escribió o dijo: diapositivas,
+   rótulos, cuadros o citas.
+
+Para comprobar que el verificador funciona se introdujeron cuatro errores a propósito. Detectó
+tres: un enlace roto y dos cifras alteradas (39.575 en lugar de 39.757 y 3,4 en lugar de 3,2).
+El cuarto (1,5 % en lugar de 1,2 %) pasó porque el autor dice «1,5» en otro contexto. Por eso
+los números de las series se enlazan siempre.
+
 ## Reproducir
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt
 # Descarga a mano el PDF desde la web del autor (el servidor rechaza descargas automáticas)
 .venv/bin/python scripts/extract_series.py ruta/a/Slides_IE.pdf
+.venv/bin/python scripts/extract_textos.py ruta/a/Slides_IE.pdf
 .venv/bin/python scripts/validate.py
+python3 scripts/check_contenido.py
 ```
 
 ## Límites
