@@ -1,0 +1,99 @@
+---
+import Base from "../layouts/Base.astro";
+import Bloque from "../components/Bloque.astro";
+import QuePropone from "../components/QuePropone.astro";
+import { capitulos, fuente } from "../lib/datos.js";
+
+const caps = capitulos();
+const portada = caps.find((c) => c.capitulo === 0);
+const resto = caps.filter((c) => c.capitulo > 0);
+const REPO = "https://github.com/MiguelDiazMDS/ultima-oportunidad-economia-espanola";
+// La tarjeta «Qué propone» cierra cada capítulo, salvo el que ya presenta las medidas.
+const conPropone = (c) => c.medidas?.length && !c.bloques.some((b) => b.tipo === "medidas");
+const primero = resto[0];
+---
+<Base titulo="¿Una última oportunidad? La economía española en datos" descripcion={`${portada.subtitulo}. ${portada.tesis}`}>
+  <header class="barra">
+    <div class="barra__dentro">
+      <a class="barra__marca" href="#portada">¿Una última oportunidad?</a>
+      <div class="barra__acciones">
+        <button type="button" class="boton-texto barra__indice" aria-expanded="false" aria-controls="indice">Capítulos</button>
+        <button type="button" class="tema" aria-label="Cambiar el modo de color">
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="pagina">
+    <nav class="indice" id="indice" aria-label="Capítulos">
+      <ol>
+        {resto.map((c) => (
+          <li><a href={`#${c.slug}`} data-cap={c.slug}><span class="indice__n">{c.capitulo}</span>{c.titulo}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <main id="contenido">
+      <section class="portada" id="portada" aria-labelledby="titulo">
+        <p class="antetitulo">{fuente.autor} · {fuente.evento}</p>
+        <h1 id="titulo">{portada.titulo}</h1>
+        <p class="subtitulo">{portada.subtitulo}</p>
+        <p class="tesis">{portada.tesis}</p>
+        <div class="portada__acciones">
+          <a class="boton" href={`#${primero.slug}`}>Empezar a leer</a>
+          <a class="boton boton--sec" href={fuente.video} target="_blank" rel="noopener">Ver la charla</a>
+          <a class="boton boton--sec" href={fuente.diapositivas} target="_blank" rel="noopener">Diapositivas (PDF)</a>
+        </div>
+        <div class="portada__cuerpo">
+          {portada.bloques.map((b) => <Bloque b={b} />)}
+        </div>
+        <p class="aviso">
+          Proyecto independiente sobre una charla pública y en abierto. No es una publicación del autor ni está
+          avalado por él: los argumentos y los datos son suyos; aquí solo se ordenan y se representan.
+        </p>
+      </section>
+
+      {resto.map((c) => (
+        <section class="capitulo" id={c.slug} aria-labelledby={`t-${c.slug}`}>
+          <header class="capitulo__cabecera">
+            <p class="antetitulo">Capítulo {c.capitulo}</p>
+            <h2 id={`t-${c.slug}`}>{c.titulo}</h2>
+            <p class="tesis">{c.tesis}</p>
+          </header>
+          {c.bloques.map((b) => <Bloque b={b} />)}
+          {conPropone(c) && <QuePropone ids={c.medidas} />}
+        </section>
+      ))}
+    </main>
+  </div>
+
+  <footer class="pie">
+    <div class="pie__dentro">
+      <div>
+        <p class="pie__titulo">Sobre este proyecto</p>
+        <p>
+          Recoge y visualiza la conferencia «{fuente.titulo}», de {fuente.autor} ({fuente.evento}). La charla fue
+          pública y en abierto. Es un proyecto independiente: no es una publicación del autor ni está avalado por él.
+        </p>
+        <p>
+          Los gráficos se han redibujado con las series recuperadas de las diapositivas del autor y validadas contra
+          sus propios rótulos. Las citas enlazan al minuto exacto del vídeo.
+        </p>
+      </div>
+      <ul class="pie__enlaces">
+        <li><a href={fuente.video} target="_blank" rel="noopener">Vídeo de la charla y el coloquio</a></li>
+        <li><a href={fuente.diapositivas} target="_blank" rel="noopener">Diapositivas originales (PDF)</a></li>
+        <li><a href={REPO}>Repositorio y datos en GitHub</a></li>
+        <li><a href={`${REPO}/blob/main/docs/METODOLOGIA.md`}>Cómo se obtienen y se validan los datos</a></li>
+      </ul>
+    </div>
+    <p class="pie__licencia">
+      Código con licencia MIT. Los datos, los argumentos y las diapositivas pertenecen a su autor y se reproducen con
+      fines informativos y con atribución.
+    </p>
+  </footer>
+
+  <script src="../scripts/graficos.js"></script>
+  <script src="../scripts/pagina.js"></script>
+</Base>

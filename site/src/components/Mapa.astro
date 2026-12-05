@@ -1,0 +1,115 @@
+---
+// Matriz de medidas (filas) y retos (columnas). Solo se marcan las relaciones que el autor
+// establece; cada una muestra su justificación y su fuente.
+import { medidas, BLOQUES, cita, urlPdf, paginaDe } from "../lib/datos.js";
+const retos = medidas.retos;
+const rel = (m, r) => m.relaciones.find((x) => x.reto === r.id);
+const clave = (m, r) => `rel-${m.id}--${r.id}`;
+const todas = medidas.medidas.flatMap((m) => m.relaciones.map((x) => ({ m, r: retos.find((r) => r.id === x.reto), x })));
+const inicial = todas.find((t) => t.m.prioritaria) ?? todas[0];
+---
+<section class="mapa ancho" id="mapa" aria-labelledby="mapa-titulo">
+  <p class="grafico__cabecera">
+    <span class="grafico__titulo" id="mapa-titulo">Retos y medidas</span>
+    <span class="grafico__unidad">Solo se marcan las relaciones que establece el propio autor; cada una lleva su justificación y su fuente.</span>
+    <span class="grafico__unidad mapa__clave"><span class="mapa__estrella" aria-hidden="true">●</span> Una de las tres reformas que el autor eligió al cierre del coloquio.</span>
+  </p>
+
+  <div class="mapa__marco">
+    <table class="mapa__tabla">
+      <thead>
+        <tr>
+          <th scope="col" class="mapa__esquina">Medida</th>
+          {retos.map((r) => <th scope="col"><span>{r.titulo}</span></th>)}
+        </tr>
+      </thead>
+      {BLOQUES.map((b) => (
+        <tbody>
+          <tr class="mapa__bloque"><th scope="colgroup" colspan={retos.length + 1}>{b.nombre}</th></tr>
+          {medidas.medidas.filter((m) => m.bloque === b.id).map((m) => (
+            <tr>
+              <th scope="row">
+                {m.titulo}
+                {m.prioritaria && <span class="mapa__estrella" title="Una de sus tres reformas">●<span class="sr"> (una de sus tres reformas)</span></span>}
+              </th>
+              {retos.map((r) =>
+                rel(m, r) ? (
+                  <td>
+                    <button type="button" class="mapa__celda" data-rel={clave(m, r)} aria-pressed={String(clave(m, r) === clave(inicial.m, inicial.r))} aria-label={`${m.titulo} y ${r.titulo}: ver por qué`}>
+                      <span aria-hidden="true"></span>
+                    </button>
+                  </td>
+                ) : (
+                  <td></td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </div>
+
+  <div class="mapa__detalle" aria-live="polite">
+    {todas.map(({ m, r, x }) => (
+      <div class="relacion" id={clave(m, r)} hidden={clave(m, r) !== clave(inicial.m, inicial.r)}>
+        <p class="relacion__par"><strong>{m.titulo}</strong> → {r.titulo}</p>
+        <p>{x.justificacion}</p>
+        {(x.fuente.citas ?? []).map((id) => {
+          const c = cita(id);
+          return (
+            <p class="relacion__cita">
+              «{c.texto}» <a href={c.url} target="_blank" rel="noopener">{c.momento === "charla" ? "Charla" : "Coloquio"}, {c.minuto}</a>
+            </p>
+          );
+        })}
+        {(x.fuente.diapositivas ?? []).length > 0 && (
+          <p class="relacion__diapos">
+            {x.fuente.diapositivas.map((n, i) => (
+              <>{i > 0 && " · "}<a href={urlPdf(paginaDe(n))} target="_blank" rel="noopener">Diapositiva {n}</a></>
+            ))}
+          </p>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <!-- En pantallas estrechas, la misma información como lista. -->
+  <div class="mapa__lista">
+    {BLOQUES.map((b) => (
+      <>
+        <p class="mapa__bloque-lista">{b.nombre}</p>
+        {medidas.medidas.filter((m) => m.bloque === b.id).map((m) => (
+          <details class="mapa__medida">
+            <summary>{m.titulo}{m.prioritaria && <span class="etiqueta">Una de sus tres reformas</span>}<span class="mapa__n">{m.relaciones.map((x) => retos.find((r) => r.id === x.reto).titulo).join(" · ")}</span></summary>
+            {m.relaciones.map((x) => (
+              <div class="relacion">
+                <p class="relacion__par">{retos.find((r) => r.id === x.reto).titulo}</p>
+                <p>{x.justificacion}</p>
+                {(x.fuente.citas ?? []).map((id) => {
+                  const c = cita(id);
+                  return <p class="relacion__cita">«{c.texto}» <a href={c.url} target="_blank" rel="noopener">{c.momento === "charla" ? "Charla" : "Coloquio"}, {c.minuto}</a></p>;
+                })}
+                {(x.fuente.diapositivas ?? []).length > 0 && (
+                  <p class="relacion__diapos">{x.fuente.diapositivas.map((n, i) => <>{i > 0 && " · "}<a href={urlPdf(paginaDe(n))} target="_blank" rel="noopener">Diapositiva {n}</a></>)}</p>
+                )}
+              </div>
+            ))}
+          </details>
+        ))}
+      </>
+    ))}
+  </div>
+</section>
+
+<script>
+  for (const mapa of document.querySelectorAll(".mapa")) {
+    const celdas = [...mapa.querySelectorAll(".mapa__celda")];
+    for (const c of celdas) {
+      c.addEventListener("click", () => {
+        for (const o of celdas) o.setAttribute("aria-pressed", String(o === c));
+        for (const d of mapa.querySelectorAll(".mapa__detalle .relacion")) d.hidden = d.id !== c.dataset.rel;
+      });
+    }
+  }
+</script>

@@ -1,0 +1,10 @@
+---
+// Una medida del autor, con su texto literal. El rótulo antes de los dos puntos va en negrita.
+const { m } = Astro.props;
+const i = m.texto.indexOf(":");
+const [cabeza, cuerpo] = i > 0 ? [m.texto.slice(0, i + 1), m.texto.slice(i + 1)] : ["", m.texto];
+---
+<li class="medida">
+  <p><strong>{cabeza}</strong>{cuerpo}</p>
+  {m.prioritaria && <span class="etiqueta">Una de sus tres reformas</span>}
+</li>

@@ -1,0 +1,18 @@
+---
+import { cita } from "../lib/datos.js";
+const { id, compacta = false } = Astro.props;
+const c = cita(id);
+const quien = c.interlocutor === "autor" ? "Jesús Fernández-Villaverde" : "Asistente al coloquio";
+const cuando = c.momento === "charla" ? "Charla" : "Coloquio";
+---
+<figure class:list={["cita", { "cita--asistente": c.interlocutor !== "autor", "cita--compacta": compacta }]}>
+  <blockquote><p>{c.texto}</p></blockquote>
+  <figcaption>
+    {c.contexto && !compacta && <span class="cita__contexto">{c.contexto}</span>}
+    <span class="cita__quien">{quien}</span>
+    <a class="cita__video" href={c.url} target="_blank" rel="noopener">
+      <svg aria-hidden="true" viewBox="0 0 12 12" width="10" height="10"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>
+      {cuando}, {c.minuto}<span class="sr"> (abre el vídeo en ese minuto)</span>
+    </a>
+  </figcaption>
+</figure>

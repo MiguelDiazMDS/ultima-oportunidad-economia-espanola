@@ -1,0 +1,23 @@
+---
+import { tablas } from "../lib/datos.js";
+import Fuente from "./Fuente.astro";
+const t = tablas.d14_escenarios;
+---
+<figure class="cuadro ancho">
+  <figcaption class="grafico__cabecera">
+    <span class="grafico__titulo">{t.titulo}</span>
+    <span class="grafico__unidad">{t.marco}: escenario, mecanismo y consecuencias</span>
+  </figcaption>
+  <ol class="escenarios">
+    {t.escenarios.map((e) => (
+      <li class="escenario">
+        <h3>{e.escenario}</h3>
+        <p class="escenario__rotulo">Mecanismo</p>
+        <ul>{e.mecanismo.map((x) => <li>{x}</li>)}</ul>
+        <p class="escenario__rotulo">Consecuencias</p>
+        <ul>{e.consecuencias.map((x) => <li>{x}</li>)}</ul>
+      </li>
+    ))}
+  </ol>
+  <Fuente diapositiva={t.diapositiva} />
+</figure>

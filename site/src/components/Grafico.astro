@@ -1,0 +1,64 @@
+---
+import { grafico } from "../lib/datos.js";
+import { esNumero, esMes } from "../lib/formato.js";
+import Fuente from "./Fuente.astro";
+const { id } = Astro.props;
+const g = grafico(id);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const leyenda = g.series ?? null;
+const etiqueta = (f) => (g.mensual ? esMes(f[g.clave]) : f[g.clave]);
+// Notas técnicas internas que no son fuente (p. ej. «Valores positivos = déficit») se omiten;
+// solo se muestra la procedencia que dio el autor.
+const notaFuente = /según el autor/.test(g.notas) ? g.notas : null;
+---
+<figure class="grafico ancho" data-grafico={id} data-etapa={g.etapaInicial}>
+  <figcaption class="grafico__cabecera">
+    <span class="grafico__titulo">{g.titulo}</span>
+    <span class="grafico__unidad">{g.unidad}</span>
+  </figcaption>
+  {g.etapas && (
+    <div class="segmentado" role="group" aria-label="Fase del gráfico">
+      {g.etapas.map((e) => (
+        <button type="button" data-etapa={e.id} aria-pressed={String(e.id === g.etapaInicial)}>{e.nombre}</button>
+      ))}
+    </div>
+  )}
+  {leyenda && leyenda.length > 1 && (
+    <ul class="leyenda">
+      {leyenda.map((s) => (
+        <li><span class:list={["leyenda__clave", g.tipo === "linea" ? "leyenda__clave--linea" : "leyenda__clave--barra"]} style={`--clave: var(--c-${s.color})`} aria-hidden="true"></span>{s.nombre}</li>
+      ))}
+    </ul>
+  )}
+  {g.tramos?.some((t) => t.texto.length > 1) && (
+    <ul class="tramos">
+      {g.tramos.map((t) => <li><strong>{t.texto[0]}</strong> {t.desde}–{t.hasta}: {t.texto.slice(1).join(" ")}</li>)}
+    </ul>
+  )}
+  <div class="grafico__lienzo" style={`--alto-min: ${g.mensual ? 320 : 260}px`}>
+    <noscript><p class="grafico__sinjs">El gráfico necesita JavaScript. Los datos están en la tabla de abajo.</p></noscript>
+  </div>
+  <details class="datos">
+    <summary>Ver los datos</summary>
+    <div class="datos__marco" tabindex="0" role="region" aria-label={`Datos: ${g.titulo}`}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{g.mensual ? "Mes" : g.clave === "año" ? "Año" : g.clave === "periodo" ? "Periodo" : ""}</th>
+            {(g.series ?? [{ nombre: g.unidad }]).map((s) => <th scope="col">{s.nombre}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {g.filas.map((f) => (
+            <tr>
+              <th scope="row">{etiqueta(f)}</th>
+              {(g.series ?? [{ col: g.col }]).map((s) => <td>{esNumero(f[s.col], g.dec)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <Fuente diapositiva={g.diapositiva} notas={notaFuente} csv={`${base}datos/${id}.csv`} />
+  <script type="application/json" set:html={JSON.stringify(g).replace(/</g, "\\u003c")} />
+</figure>

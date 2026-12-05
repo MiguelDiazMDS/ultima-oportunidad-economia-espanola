@@ -9,6 +9,8 @@ Pennsylvania, NBER y CEPR) impartió en IE University, Madrid, el 3 de diciembre
 > proyecto independiente: no es una publicación del autor ni está avalado por él. Los
 > argumentos y los datos son suyos; aquí solo se ordenan y se representan.
 
+**Leer el proyecto:** <https://migueldiazmds.github.io/ultima-oportunidad-economia-espanola/>
+
 - Diapositivas originales: <https://www.sas.upenn.edu/~jesusfv/Slides_IE.pdf>
 - Vídeo de la charla y el coloquio: <https://youtu.be/D-E3K2hGevY>
 
@@ -24,6 +26,8 @@ Pennsylvania, NBER y CEPR) impartió en IE University, Madrid, el 3 de diciembre
   diapositivas, 105 citas de la charla y el coloquio con enlace al minuto del vídeo, y las
   medidas que propone.
 - **`scripts/`**: extractores y verificadores, reproducibles.
+- **`site/`**: el sitio web (Astro + Observable Plot). Cómo verlo en local:
+  [`site/README.md`](site/README.md).
 - **`docs/PLAN.md`**: la narrativa en capítulos (productividad, salarios, demografía,
   inmigración, pensiones, cuentas públicas, escenarios, energía e IA, economía política y
   medidas).
@@ -42,9 +46,21 @@ identidades contables de sus gráficos de barras. El detalle está en
 |---|---|
 | F0. Extracción y validación de datos | ✅ hecha |
 | F1. Textos de los capítulos | ✅ hecha |
-| F2. Sitio web | pendiente |
-| F3. Verificación automática | pendiente |
-| F4. Publicación en GitHub Pages | pendiente |
+| F2. Sitio web | ✅ hecha (`site/`) |
+| F3. Verificación automática | ✅ hecha (`.github/workflows/pages.yml`) |
+| F4. Publicación en GitHub Pages | ✅ hecha |
+
+## Verificación y publicación
+
+Cada pull request y cada cambio en `main` pasa por
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml):
+
+1. `scripts/validate.py`: las series siguen reproduciendo los rótulos del autor.
+2. `scripts/check_contenido.py`: cada cita, gráfico y cifra de los capítulos existe en `data/`.
+3. La compilación del sitio, que falla si un capítulo usa un rótulo o un dato que no existe.
+
+Si algo falla, el cambio no se publica. Cuando todo pasa en `main`, el sitio se publica en
+GitHub Pages.
 
 ## Licencia
 

@@ -1,0 +1,15 @@
+---
+import { medidaPorId } from "../lib/datos.js";
+import Medida from "./Medida.astro";
+const { ids } = Astro.props;
+const lista = ids.map((id) => {
+  const m = medidaPorId.get(id);
+  if (!m) throw new Error(`Medida desconocida: ${id}`);
+  return m;
+});
+---
+<aside class="propone">
+  <h3>Qué propone el autor</h3>
+  <ul>{lista.map((m) => <Medida m={m} />)}</ul>
+  <a class="propone__mapa" href="#mapa">Ver todas en el mapa de retos y medidas</a>
+</aside>

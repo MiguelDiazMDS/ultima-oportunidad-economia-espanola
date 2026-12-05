@@ -18,17 +18,6 @@ La contabilidad del crecimiento descompone el crecimiento del PIB en tres fuente
 - **Productividad total de los factores (PTF):** lo eficientes que somos al combinar los dos
   anteriores.
 
-| Periodo | PIB | Capital | Trabajo | PTF |
-|---|---|---|---|---|
-| 1959–1975 | 6,9 | 2,6 | 1,1 | 3,2 |
-| 1975–1985 | 2,5 | 1,7 | −1,3 | 2,1 |
-| 1985–2007 | 3,5 | 2,0 | 1,5 | 0,0 |
-| 2007–2013 | −1,3 | 1,2 | −1,5 | −1,0 |
-| 2013–2019 | 2,6 | 0,7 | 1,1 | 0,8 |
-| 2019–2024 | 1,4 | 0,7 | 0,8 | −0,1 |
-
-*Crecimiento medio anual y contribución de cada factor, en puntos porcentuales.*
-
 ::grafico{#d06_contabilidad_crecimiento}
 
 - **1959–1975.** Casi la mitad del crecimiento venía de producir mejor.
