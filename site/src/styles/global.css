@@ -418,8 +418,10 @@ main > section > .ancho { max-width: var(--ancho); }
 .pie__titulo { font-weight: 600; color: var(--ink) !important; }
 .pie__enlaces { list-style: none; margin: 0; padding: 0; }
 .pie__enlaces a { display: inline-flex; min-height: 36px; align-items: center; }
-.pie__licencia { max-width: 78rem; margin: 0 auto; padding: 0 var(--gutter) 2rem; color: var(--ink-2); font-size: 0.8rem; }
-@media (min-width: 48rem) { .pie__licencia { padding: 0 32px 2rem; } }
+.pie__licencia, .pie__autoria { max-width: 78rem; margin: 0 auto; padding: 0 var(--gutter) 1rem; color: var(--ink-2); font-size: 0.8rem; }
+.pie__autoria { padding-bottom: 2rem; }
+.pie__autoria a { display: inline-flex; min-height: 36px; align-items: center; }
+@media (min-width: 48rem) { .pie__licencia, .pie__autoria { padding-left: 32px; padding-right: 32px; } }
 
 @media (max-width: 30rem) {
   body { font-size: 1.0625rem; }
