@@ -1,0 +1,15 @@
+# Entornos y cachés
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.astro/
+
+# Herramientas locales del editor (no forman parte del proyecto)
+.agents/
+.claude/
+skills-lock.json
+
+# El PDF original no se redistribuye: se enlaza
+*.pdf

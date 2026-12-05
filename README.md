@@ -1,5 +1,48 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+# ¿Una última oportunidad? La economía española en datos
 
-# JesusFV REPO
+Proyecto visual y abierto sobre la conferencia **«La economía española ante una nueva
+legislatura: ¿una última oportunidad?»**, que **Jesús Fernández-Villaverde** (University of
+Pennsylvania, NBER y CEPR) impartió en IE University, Madrid, el 3 de diciembre de 2026.
 
-Created in [T3 Code](https://t3.codes).
+> **Sobre este repositorio.** Recoge y visualiza una charla que fue pública y en abierto:
+> las diapositivas están publicadas por el autor y el vídeo es de acceso libre. Es un
+> proyecto independiente: no es una publicación del autor ni está avalado por él. Los
+> argumentos y los datos son suyos; aquí solo se ordenan y se representan.
+
+- Diapositivas originales: <https://www.sas.upenn.edu/~jesusfv/Slides_IE.pdf>
+- Vídeo de la charla y el coloquio: <https://youtu.be/D-E3K2hGevY>
+
+## Qué contiene
+
+- **`data/series/`**: diez series extraídas de los gráficos vectoriales de las diapositivas.
+  Incluyen el PIB per cápita desde 1800, la convergencia con Europa y EE. UU., los salarios,
+  la contabilidad del crecimiento, la población hasta 2126, las pensiones, el déficit y los
+  tipos de interés.
+- **`scripts/`**: el extractor y el validador, reproducibles.
+- **`docs/PLAN.md`**: la narrativa en capítulos (productividad, salarios, demografía,
+  inmigración, pensiones, cuentas públicas, escenarios, energía e IA, economía política y
+  medidas).
+- **`docs/METODOLOGIA.md`**: cómo se obtienen y se validan los datos.
+
+## Fidelidad
+
+Las series no se han medido a ojo. Se han recuperado de las coordenadas exactas de los gráficos
+del PDF. Reproducen las 69 cifras que rotula el autor, sus tasas medias de crecimiento y las
+identidades contables de sus gráficos de barras. El detalle está en
+[`docs/METODOLOGIA.md`](docs/METODOLOGIA.md).
+
+## Estado
+
+| Fase | Estado |
+|---|---|
+| F0. Extracción y validación de datos | ✅ hecha |
+| F1. Textos de los capítulos | pendiente |
+| F2. Sitio web | pendiente |
+| F3. Verificación automática | pendiente |
+| F4. Publicación en GitHub Pages | pendiente |
+
+## Licencia
+
+El código de este repositorio se publica bajo licencia MIT (ver [`LICENSE`](LICENSE)). Los
+datos, argumentos y diapositivas pertenecen a su autor, Jesús Fernández-Villaverde. Se
+reproducen con fines informativos y con atribución.
