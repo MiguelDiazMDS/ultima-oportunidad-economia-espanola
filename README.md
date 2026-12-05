@@ -24,6 +24,8 @@ Pennsylvania, NBER y CEPR) impartió en IE University, Madrid, el 3 de diciembre
   diapositivas, 105 citas de la charla y el coloquio con enlace al minuto del vídeo, y las
   medidas que propone.
 - **`scripts/`**: extractores y verificadores, reproducibles.
+- **`site/`**: el sitio web (Astro + Observable Plot). Cómo verlo en local:
+  [`site/README.md`](site/README.md).
 - **`docs/PLAN.md`**: la narrativa en capítulos (productividad, salarios, demografía,
   inmigración, pensiones, cuentas públicas, escenarios, energía e IA, economía política y
   medidas).
@@ -42,7 +44,7 @@ identidades contables de sus gráficos de barras. El detalle está en
 |---|---|
 | F0. Extracción y validación de datos | ✅ hecha |
 | F1. Textos de los capítulos | ✅ hecha |
-| F2. Sitio web | pendiente |
+| F2. Sitio web | ✅ hecha (`site/`) |
 | F3. Verificación automática | pendiente |
 | F4. Publicación en GitHub Pages | pendiente |
 

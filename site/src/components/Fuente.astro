@@ -1,0 +1,11 @@
+---
+// Pie de cada gráfico o cuadro que replica uno del autor: su fuente original.
+import { fuente, urlPdf, paginaDe } from "../lib/datos.js";
+const { diapositiva, notas, csv } = Astro.props;
+---
+<p class="fuente">
+  <span>Fuente: {fuente.autor}, «{fuente.titulo}», {fuente.evento},{" "}
+  <a href={urlPdf(paginaDe(diapositiva))} target="_blank" rel="noopener">diapositiva {diapositiva}</a>.</span>
+  {notas && <span>{" "}{notas}</span>}
+  {csv && <>{" "}<a class="fuente__csv" href={csv} download>Descargar los datos (CSV)</a></>}
+</p>

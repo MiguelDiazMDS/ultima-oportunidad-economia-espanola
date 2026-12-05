@@ -1,0 +1,19 @@
+---
+import { diapositiva, urlPdf } from "../lib/datos.js";
+const { n } = Astro.props;
+const d = diapositiva(n);
+---
+<figure class="diapo ancho">
+  <figcaption class="diapo__cabecera">
+    <span class="diapo__titulo">{d.titulo}</span>
+    <a href={urlPdf(d.pagina_pdf)} target="_blank" rel="noopener">Diapositiva {d.diapositiva}</a>
+  </figcaption>
+  <ul class="diapo__vinetas">
+    {d.vinetas.map((v) => (
+      <li>
+        {v.texto}
+        {v.sub.length > 0 && <ul>{v.sub.map((s) => <li>{s}</li>)}</ul>}
+      </li>
+    ))}
+  </ul>
+</figure>

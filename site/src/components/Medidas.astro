@@ -1,0 +1,15 @@
+---
+import { medidas, BLOQUES, urlPdf, paginaDe } from "../lib/datos.js";
+import Medida from "./Medida.astro";
+const { bloque } = Astro.props;
+const b = BLOQUES.find((x) => x.id === bloque);
+if (!b) throw new Error(`Bloque de medidas desconocido: ${bloque}`);
+const lista = medidas.medidas.filter((m) => m.bloque === bloque);
+---
+<section class="medidas ancho" aria-label={`Medidas: ${b.nombre}`}>
+  <p class="medidas__cabecera">
+    <span>Medidas · {b.nombre}</span>
+    <a href={urlPdf(paginaDe(b.diapositiva))} target="_blank" rel="noopener">Diapositiva {b.diapositiva}</a>
+  </p>
+  <ul>{lista.map((m) => <Medida m={m} />)}</ul>
+</section>

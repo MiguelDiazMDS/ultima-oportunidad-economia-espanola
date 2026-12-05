@@ -1,0 +1,25 @@
+---
+import { marked } from "marked";
+import Cita from "./Cita.astro";
+import Grafico from "./Grafico.astro";
+import Diapositiva from "./Diapositiva.astro";
+import Medidas from "./Medidas.astro";
+import Mapa from "./Mapa.astro";
+import TablaPensiones from "./TablaPensiones.astro";
+import TablaEscenarios from "./TablaEscenarios.astro";
+const { b } = Astro.props;
+const TABLAS = { d09_pensiones: TablaPensiones, d14_escenarios: TablaEscenarios };
+const Tabla = b.tipo === "tabla" ? TABLAS[b.id] : null;
+if (b.tipo === "tabla" && !Tabla) throw new Error(`Cuadro desconocido: ${b.id}`);
+const CONOCIDOS = ["md", "cita", "grafico", "tabla", "diapositiva", "medidas", "mapa"];
+if (!CONOCIDOS.includes(b.tipo)) throw new Error(`Directiva desconocida: ::${b.tipo}`);
+// Los títulos de sección del Markdown (##) bajan un nivel: el capítulo ya es h2.
+const html = b.tipo === "md" ? marked.parse(b.texto.replace(/^(#{2,5}) /gm, "#$1 ")) : "";
+---
+{b.tipo === "md" && <div class="prosa" set:html={html} />}
+{b.tipo === "cita" && <Cita id={b.id} />}
+{b.tipo === "grafico" && <Grafico id={b.id} />}
+{Tabla && <Tabla />}
+{b.tipo === "diapositiva" && <Diapositiva n={b.id} />}
+{b.tipo === "medidas" && <Medidas bloque={b.bloque} />}
+{b.tipo === "mapa" && <Mapa />}

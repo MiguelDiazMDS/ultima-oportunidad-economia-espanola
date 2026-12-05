@@ -1,0 +1,49 @@
+---
+import { tablas, esNumero } from "../lib/datos.js";
+import Fuente from "./Fuente.astro";
+const t = tablas.d09_pensiones;
+const fila = (p, clase = "") => ({ ...p, clase });
+// Como en la diapositiva, con punto de miles también en las cifras de cuatro dígitos (4.935).
+const eur = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const pct = (v) => esNumero(v, 1);
+// Barra segmentada de la financiación: las partidas suman el gasto total (validate.py lo comprueba).
+const total = t.gasto.total[0];
+const tonos = ["navy", "teal", "gray", "crimson"];
+const partes = t.financiacion.partidas.map((p, i) => ({ ...p, color: tonos[i], ancho: (p.valor[0] / total) * 100 }));
+---
+<figure class="cuadro ancho">
+  <figcaption class="grafico__cabecera">
+    <span class="grafico__titulo">{t.gasto.concepto}</span>
+    <span class="grafico__unidad">Millones de euros y % del PIB</span>
+  </figcaption>
+
+  <div class="segbar" role="img" aria-label={`Financiación del gasto en pensiones: ${partes.map((p) => `${p.concepto}, ${eur(p.valor[0])} millones (${pct(p.valor[1])} % del PIB)`).join("; ")}.`}>
+    {partes.map((p) => (
+      <span class="segbar__parte" style={`--ancho:${p.ancho}%; --clave: var(--c-${p.color})`} title={`${p.concepto}: ${eur(p.valor[0])} millones`}>
+        {p.ancho > 9 && <span>{pct(p.valor[1])} %</span>}
+      </span>
+    ))}
+  </div>
+  <ul class="leyenda">
+    {partes.map((p) => (
+      <li><span class="leyenda__clave leyenda__clave--barra" style={`--clave: var(--c-${p.color})`} aria-hidden="true"></span>{p.concepto}</li>
+    ))}
+  </ul>
+
+  <div class="datos__marco" tabindex="0" role="region" aria-label="Cuadro: gasto en pensiones y su financiación, 2025">
+    <table class="tabla">
+      <thead><tr><th scope="col"></th><th scope="col">Millones de euros</th><th scope="col">% del PIB</th></tr></thead>
+      <tbody>
+        <tr class="tabla__total"><th scope="row">{t.gasto.concepto}</th><td>{eur(t.gasto.total[0])}</td><td>{pct(t.gasto.total[1])}</td></tr>
+        {t.gasto.partidas.map((p) => <tr><th scope="row" class="sangria">{p.concepto}</th><td>{eur(p.valor[0])}</td><td>{pct(p.valor[1])}</td></tr>)}
+        <tr class="tabla__grupo"><th scope="row" colspan="3">{t.financiacion.concepto}</th></tr>
+        {t.financiacion.partidas.map((p) => <tr><th scope="row" class="sangria">{p.concepto}</th><td>{eur(p.valor[0])}</td><td>{pct(p.valor[1])}</td></tr>)}
+        {t.otras_lineas.map((p) => (
+          <tr class="tabla__aparte"><th scope="row">{p.concepto}</th><td>{eur(p.valor[0])}</td><td>{pct(p.valor[1])}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <ul class="notas">{t.otras_lineas.map((p) => p.nota && <li>{p.nota}</li>)}</ul>
+  <Fuente diapositiva={t.diapositiva} />
+</figure>
