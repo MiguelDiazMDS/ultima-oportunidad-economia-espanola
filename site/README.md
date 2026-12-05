@@ -10,6 +10,9 @@ npm run dev       # http://localhost:4321/ultima-oportunidad-economia-espanola/
 npm run build     # genera dist/
 ```
 
+Al fusionar en `main`, GitHub Actions lo compila y lo publica en GitHub Pages
+(ver [`../.github/workflows/pages.yml`](../.github/workflows/pages.yml)).
+
 ## Cómo está hecho
 
 | Archivo | Qué hace |

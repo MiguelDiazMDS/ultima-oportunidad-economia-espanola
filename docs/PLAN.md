@@ -196,8 +196,8 @@ medidas: [productividad, mercado-de-trabajo]
 | **F0. Fuentes** ✅ | `scripts/extract_series.py`, 10 series en `data/series/*.csv`, `manifest.json` | `validate.py`: 84 de 84 comprobaciones correctas |
 | **F1. Contenido** ✅ | 12 capítulos en `content/capitulos/`; `citas.json` (105 citas), `medidas.json` (13 medidas, 7 retos, 26 relaciones), cuadros D9 y D14, texto literal de D13 y D15–D19 | `check_contenido.py`: toda cita, gráfico y cifra tiene respaldo en `data/`; cada afirmación contrastada con la transcripción |
 | **F2. Sitio** ✅ | `site/` con los 12 capítulos, los gráficos y el mapa de retos y medidas | Se ve bien en móvil y escritorio y en ambos modos de color; sin errores en consola |
-| **F3. Verificación** | `validate.py` y `check_contenido.py` en la integración continua | Las dos comprobaciones pasan en cada cambio |
-| **F4. Publicación** | GitHub Pages sobre el repositorio público | Sitio accesible en la URL pública |
+| **F3. Verificación** ✅ | `validate.py` y `check_contenido.py` en la integración continua | Las dos comprobaciones pasan en cada cambio |
+| **F4. Publicación** ✅ | GitHub Pages sobre el repositorio público | Sitio accesible en la URL pública |
 
 ---
 
