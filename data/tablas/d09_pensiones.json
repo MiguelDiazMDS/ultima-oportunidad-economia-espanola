@@ -1,0 +1,30 @@
+{
+  "id": "d09_pensiones",
+  "diapositiva": 9,
+  "pagina_pdf": 15,
+  "titulo": "Pensiones",
+  "anio": 2025,
+  "columnas": ["millones_euros", "pct_pib"],
+  "gasto": {
+    "concepto": "Gasto en pensiones, 2025",
+    "total": [218321, 12.9],
+    "partidas": [
+      {"concepto": "Contributivas de la Seguridad Social", "valor": [191244, 11.3]},
+      {"concepto": "Clases Pasivas", "valor": [23508, 1.4]},
+      {"concepto": "No contributivas", "valor": [3569, 0.2]}
+    ]
+  },
+  "financiacion": {
+    "concepto": "Financiación",
+    "partidas": [
+      {"concepto": "Cotizaciones sociales, sin MEI", "valor": [150278, 8.9]},
+      {"concepto": "Transferencias del Estado", "valor": [51497, 3.0]},
+      {"concepto": "Otros ingresos", "valor": [2924, 0.2]},
+      {"concepto": "Déficit", "valor": [13622, 0.8]}
+    ]
+  },
+  "otras_lineas": [
+    {"concepto": "MEI, al Fondo de Reserva", "valor": [4935, 0.3], "nota": "MEI: mecanismo de equidad intergeneracional. Según el autor, no cuenta para la pensión de quien lo paga."},
+    {"concepto": "Contributivas no cubiertas por cotizaciones", "valor": [61881, 3.7], "nota": "Cifra del autor: pensiones contributivas menos lo que se recauda por cotizaciones. No incluye el ingreso mínimo vital ni otras prestaciones."}
+  ]
+}

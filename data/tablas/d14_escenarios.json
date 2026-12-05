@@ -1,0 +1,25 @@
+{
+  "id": "d14_escenarios",
+  "diapositiva": 14,
+  "pagina_pdf": 22,
+  "titulo": "Escenarios de pasividad",
+  "marco": "Nueva legislatura",
+  "columnas": ["escenario", "mecanismo", "consecuencias"],
+  "escenarios": [
+    {
+      "escenario": "Más de lo mismo como desde 2012",
+      "mecanismo": ["Tipos altos", "Ninguna crisis fuerza reformas"],
+      "consecuencias": ["Pocas alegrías", "Infraestructuras sin mantener", "Pensiones menos sostenibles"]
+    },
+    {
+      "escenario": "Crisis en Francia tras las presidenciales de 2027",
+      "mecanismo": ["Problema de agencia", "El BCE puede hacer poco"],
+      "consecuencias": ["Subida generalizada de tipos", "Crisis fiscales"]
+    },
+    {
+      "escenario": "Guerra en Taiwán",
+      "mecanismo": ["Shock externo", "El BCE hace más"],
+      "consecuencias": ["Disrupción económica", "Apoyo del BCE"]
+    }
+  ]
+}

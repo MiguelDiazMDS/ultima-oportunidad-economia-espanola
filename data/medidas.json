@@ -1,0 +1,468 @@
+{
+  "descripcion": "Medidas que propone el autor (diapositivas 15–17, texto literal) y los retos con los que él mismo las relaciona. Cada relación cita su fuente: una diapositiva o una cita de data/citas.json. 'prioritaria' marca las tres reformas que el autor elige al final del coloquio: energía, vivienda y mercado de trabajo.",
+  "prioridades_fuente": {
+    "citas": [
+      "tres-reformas"
+    ]
+  },
+  "retos": [
+    {
+      "id": "productividad",
+      "titulo": "Productividad estancada",
+      "resumen": "La productividad total de los factores no crece desde 1985.",
+      "capitulo": 3,
+      "diapositivas": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "salarios",
+      "titulo": "Salarios estancados",
+      "resumen": "La remuneración media real apenas ha subido desde 1995.",
+      "capitulo": 2,
+      "diapositivas": [
+        5
+      ]
+    },
+    {
+      "id": "demografia",
+      "titulo": "Natalidad y envejecimiento",
+      "resumen": "Con una fecundidad de 1,1, la población envejece sin freno.",
+      "capitulo": 4,
+      "diapositivas": [
+        8
+      ]
+    },
+    {
+      "id": "pensiones",
+      "titulo": "Pensiones sin cubrir",
+      "resumen": "Las cotizaciones no cubren las pensiones contributivas y el gasto sube.",
+      "capitulo": 6,
+      "diapositivas": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "cuentas",
+      "titulo": "Déficit y tipos de interés",
+      "resumen": "Déficit estructural por encima del 3 % y financiación más cara.",
+      "capitulo": 7,
+      "diapositivas": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": "vivienda",
+      "titulo": "Vivienda",
+      "resumen": "Construir es muy difícil y la población ha crecido en 10 millones.",
+      "capitulo": 11,
+      "diapositivas": [
+        16
+      ]
+    },
+    {
+      "id": "regulacion",
+      "titulo": "Regulación y permisos",
+      "resumen": "17 mercados internos, umbrales de tamaño y permisos lentos.",
+      "capitulo": 10,
+      "diapositivas": [
+        16,
+        18
+      ]
+    }
+  ],
+  "medidas": [
+    {
+      "id": "energia",
+      "bloque": "oportunidad",
+      "diapositiva": 15,
+      "titulo": "Energía",
+      "texto": "Energía: ventaja comparativa en generación renovable.",
+      "prioritaria": true,
+      "relaciones": [
+        {
+          "reto": "productividad",
+          "justificacion": "La energía barata es una de las tres cosas que necesitan las empresas para encontrar sus sectores.",
+          "fuente": {
+            "citas": [
+              "energia-barata",
+              "tres-cosas"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "centros-de-datos",
+      "bloque": "oportunidad",
+      "diapositiva": 15,
+      "titulo": "Centros de datos",
+      "texto": "Centros de datos: energía, suelo y conectividad para atraer inversión privada.",
+      "prioritaria": false,
+      "relaciones": [
+        {
+          "reto": "productividad",
+          "justificacion": "Atraer inversión privada aprovechando la energía, el suelo y la conectividad.",
+          "fuente": {
+            "diapositivas": [
+              15
+            ],
+            "citas": [
+              "centros-de-datos"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inteligencia-artificial",
+      "bloque": "oportunidad",
+      "diapositiva": 15,
+      "titulo": "Inteligencia artificial",
+      "texto": "Inteligencia artificial: su adopción en empresas y Administraciones puede elevar la productividad total de los factores.",
+      "prioritaria": false,
+      "relaciones": [
+        {
+          "reto": "productividad",
+          "justificacion": "Su adopción en empresas y Administraciones puede elevar la productividad total de los factores.",
+          "fuente": {
+            "diapositivas": [
+              15
+            ],
+            "citas": [
+              "lider-ia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "productividad",
+      "bloque": "crecimiento",
+      "diapositiva": 16,
+      "titulo": "Productividad",
+      "texto": "Productividad: menos regulación, unidad de mercado real, fuera los umbrales de 50 trabajadores.",
+      "prioritaria": false,
+      "relaciones": [
+        {
+          "reto": "productividad",
+          "justificacion": "El autor la agrupa entre las medidas de crecimiento; su objetivo es el crecimiento de la productividad.",
+          "fuente": {
+            "diapositivas": [
+              16,
+              19
+            ]
+          }
+        },
+        {
+          "reto": "salarios",
+          "justificacion": "Resolver los problemas estructurales permite crecer y pagar mejores salarios.",
+          "fuente": {
+            "citas": [
+              "mejores-salarios",
+              "pib-salarios"
+            ]
+          }
+        },
+        {
+          "reto": "regulacion",
+          "justificacion": "Menos regulación, un solo mercado interior y sin umbrales que impidan crecer a las empresas.",
+          "fuente": {
+            "citas": [
+              "menos-regulacion",
+              "cincuenta-trabajadores"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "permisos",
+      "bloque": "crecimiento",
+      "diapositiva": 16,
+      "titulo": "Permisos",
+      "texto": "Permisos: interés público superior para redes, renovables y centros de datos; tramitación digital, plazos máximos y silencio positivo también en las autorizaciones ambientales.",
+      "prioritaria": false,
+      "relaciones": [
+        {
+          "reto": "productividad",
+          "justificacion": "El autor la agrupa entre las medidas de crecimiento; su objetivo es el crecimiento de la productividad.",
+          "fuente": {
+            "diapositivas": [
+              16,
+              19
+            ]
+          }
+        },
+        {
+          "reto": "salarios",
+          "justificacion": "Resolver los problemas estructurales permite crecer y pagar mejores salarios.",
+          "fuente": {
+            "citas": [
+              "mejores-salarios",
+              "pib-salarios"
+            ]
+          }
+        },
+        {
+          "reto": "regulacion",
+          "justificacion": "Tramitación digital, plazos máximos y silencio positivo.",
+          "fuente": {
+            "diapositivas": [
+              16
+            ]
+          }
+        },
+        {
+          "reto": "vivienda",
+          "justificacion": "Los permisos enlazan con la vivienda: hay que poder construir.",
+          "fuente": {
+            "citas": [
+              "permisos-vivienda",
+              "silencio-positivo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercado-de-trabajo",
+      "bloque": "crecimiento",
+      "diapositiva": 16,
+      "titulo": "Mercado de trabajo",
+      "texto": "Mercado de trabajo: fin de la dualidad entre fijos y temporales, fijos discontinuos incluidos. Políticas activas evaluadas.",
+      "prioritaria": true,
+      "relaciones": [
+        {
+          "reto": "productividad",
+          "justificacion": "El autor la agrupa entre las medidas de crecimiento; su objetivo es el crecimiento de la productividad.",
+          "fuente": {
+            "diapositivas": [
+              16,
+              19
+            ]
+          }
+        },
+        {
+          "reto": "salarios",
+          "justificacion": "Resolver los problemas estructurales permite crecer y pagar mejores salarios.",
+          "fuente": {
+            "citas": [
+              "mejores-salarios",
+              "pib-salarios"
+            ]
+          }
+        },
+        {
+          "reto": "regulacion",
+          "justificacion": "La regulación laboral es parte de lo que impide a las empresas crecer.",
+          "fuente": {
+            "citas": [
+              "escalar"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vivienda",
+      "bloque": "crecimiento",
+      "diapositiva": 16,
+      "titulo": "Vivienda",
+      "texto": "Vivienda: más suelo, licencias de obra nueva en meses y con silencio positivo, sin control de alquileres.",
+      "prioritaria": true,
+      "relaciones": [
+        {
+          "reto": "productividad",
+          "justificacion": "El autor la agrupa entre las medidas de crecimiento; su objetivo es el crecimiento de la productividad.",
+          "fuente": {
+            "diapositivas": [
+              16,
+              19
+            ]
+          }
+        },
+        {
+          "reto": "vivienda",
+          "justificacion": "Construir más, no regular.",
+          "fuente": {
+            "citas": [
+              "construir",
+              "construir-mas"
+            ]
+          }
+        },
+        {
+          "reto": "demografia",
+          "justificacion": "Para tener hijos hace falta casarse pronto y tener una casa.",
+          "fuente": {
+            "citas": [
+              "casarse",
+              "vida-normal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "educacion",
+      "bloque": "crecimiento",
+      "diapositiva": 16,
+      "titulo": "Educación",
+      "texto": "Educación: evaluaciones externas, autonomía de los centros, universidades en competencia.",
+      "prioritaria": false,
+      "relaciones": [
+        {
+          "reto": "productividad",
+          "justificacion": "El autor la agrupa entre las medidas de crecimiento; su objetivo es el crecimiento de la productividad.",
+          "fuente": {
+            "diapositivas": [
+              16,
+              19
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pensiones",
+      "bloque": "sostenibilidad",
+      "diapositiva": 17,
+      "titulo": "Pensiones",
+      "texto": "Pensiones: factor de sostenibilidad ligado a la esperanza de vida. Pensión calculada con toda la vida laboral.",
+      "prioritaria": false,
+      "relaciones": [
+        {
+          "reto": "pensiones",
+          "justificacion": "Mantener las pensiones más bajas, revalorizar menos las más altas y calcular las nuevas de forma más sensata.",
+          "fuente": {
+            "citas": [
+              "pensiones-sensatas",
+              "sesenta-por-ciento"
+            ]
+          }
+        },
+        {
+          "reto": "demografia",
+          "justificacion": "Con fecundidad por debajo de 2,1 el envejecimiento no es transitorio.",
+          "fuente": {
+            "citas": [
+              "cauce"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "consolidacion-fiscal",
+      "bloque": "sostenibilidad",
+      "diapositiva": 17,
+      "titulo": "Consolidación fiscal",
+      "texto": "Consolidación fiscal: ninguna rebaja de impuestos sin recortes de gasto creíbles aprobados a la vez.",
+      "prioritaria": false,
+      "relaciones": [
+        {
+          "reto": "cuentas",
+          "justificacion": "Un déficit estructural del 3,2 % desde hace 25 años no deja margen para bajar impuestos sin recortar gasto.",
+          "fuente": {
+            "citas": [
+              "veinticinco-anos",
+              "impuestos"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "transferencias",
+      "bloque": "sostenibilidad",
+      "diapositiva": 17,
+      "titulo": "Transferencias",
+      "texto": "Transferencias: evaluar el ingreso mínimo vital y las demás prestaciones por su efecto sobre el empleo; suprimir las que no superen la evaluación.",
+      "prioritaria": false,
+      "relaciones": [
+        {
+          "reto": "cuentas",
+          "justificacion": "Mucho gasto con baja tasa de retorno y sin efecto positivo sobre el empleo.",
+          "fuente": {
+            "citas": [
+              "transferencias"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inmigracion",
+      "bloque": "sostenibilidad",
+      "diapositiva": 17,
+      "titulo": "Inmigración",
+      "texto": "Inmigración: menos y mejor. Solo con contrato y cualificación. Ni una regularización extraordinaria más.",
+      "prioritaria": false,
+      "relaciones": [
+        {
+          "reto": "productividad",
+          "justificacion": "La inmigración poco cualificada ahonda en un modelo que no busca crecer en productividad.",
+          "fuente": {
+            "citas": [
+              "ahondar",
+              "no-reformar"
+            ]
+          }
+        },
+        {
+          "reto": "cuentas",
+          "justificacion": "Un inmigrante sin cualificación tiene un valor presente negativo para las cuentas públicas.",
+          "fuente": {
+            "citas": [
+              "doscientos-cincuenta-mil",
+              "flujo-de-caja"
+            ]
+          }
+        },
+        {
+          "reto": "vivienda",
+          "justificacion": "Las restricciones de vivienda, enseñanza y sociales empiezan a ser importantes.",
+          "fuente": {
+            "citas": [
+              "restricciones"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "infraestructuras",
+      "bloque": "sostenibilidad",
+      "diapositiva": 17,
+      "titulo": "Infraestructuras",
+      "texto": "Infraestructuras: inversión pública del 2,7% del PIB frente al 3,7% de la UE en 2024. Mantenimiento plurianual protegido de los recortes.",
+      "prioritaria": false,
+      "relaciones": [
+        {
+          "reto": "pensiones",
+          "justificacion": "El mantenimiento se ha recortado para pagar el déficit de las pensiones.",
+          "fuente": {
+            "citas": [
+              "alta-velocidad",
+              "todo-lo-demas"
+            ]
+          }
+        },
+        {
+          "reto": "productividad",
+          "justificacion": "Las buenas infraestructuras son otra de las tres cosas que necesitan las empresas.",
+          "fuente": {
+            "citas": [
+              "tres-cosas"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
